@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuis Pengetahuan Umum</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #eaf2ff;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.container {
+    background: white;
+    max-width: 450px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px #ccc;
+}
+
+h1 {
+    color: #2563eb;
+}
+
+button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1746a2;
+}
+
+.jawaban {
+    background: #e5edff;
+    color: #222;
+}
+
+#hasil {
+    font-size: 20px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Kuis Pengetahuan Umum</h1>
+
+    <p id="nomor">Selamat Datang!</p>
+    <h3 id="pertanyaan">
+        Uji pengetahuan umum kamu!
+    </h3>
+
+    <div id="pilihan"></div>
+
+    <p id="hasil"></p>
+
+    <button id="mulai" onclick="mulaiKuis()">
+        Mulai Kuis
+    </button>
+
+    <button id="ulang" onclick="mulaiKuis()" hidden>
+        Ulangi Kuis
+    </button>
+</div>
+
+<script>
+
+const soal = [
+{
+    tanya: "Apa ibu kota Indonesia?",
+    opsi: ["Jakarta", "Bandung", "Surabaya", "Medan"],
+    benar: 0
+},
+{
+    tanya: "Berapa jumlah hari dalam seminggu?",
+    opsi: ["5 hari", "6 hari", "7 hari", "8 hari"],
+    benar: 2
+},
+{
+    tanya: "Planet tempat manusia tinggal adalah?",
+    opsi: ["Mars", "Bumi", "Venus", "Jupiter"],
+    benar: 1
+},
+{
+    tanya: "Apa lambang negara Indonesia?",
+    opsi: ["Harimau", "Garuda", "Elang", "Merpati"],
+    benar: 1
+},
+{
+    tanya: "Berapa hasil 5 x 5?",
+    opsi: ["10", "15", "20", "25"],
+    benar: 3
+}
+];
+
+let nomorSoal = 0;
+let skor = 0;
+
+function mulaiKuis() {
+    nomorSoal = 0;
+    skor = 0;
+
+    document.getElementById("mulai").hidden = true;
+    document.getElementById("ulang").hidden = true;
+    document.getElementById("hasil").innerHTML = "";
+
+    tampilkanSoal();
+}
+
+function tampilkanSoal() {
+    if (nomorSoal >= soal.length) {
+        selesai();
+        return;
+    }
+
+    let data = soal[nomorSoal];
+
+    document.getElementById("nomor").innerHTML =
+        "Pertanyaan " + (nomorSoal + 1) + " dari " + soal.length;
+
+    document.getElementById("pertanyaan").innerHTML =
+        data.tanya;
+
+    let pilihan = document.getElementById("pilihan");
+    pilihan.innerHTML = "";
+
+    data.opsi.forEach((jawaban, index) => {
+        let tombol = document.createElement("button");
+
+        tombol.innerHTML =
+            String.fromCharCode(65 + index) + ". " + jawaban;
+
+        tombol.className = "jawaban";
+
+        tombol.onclick = function() {
+            cekJawaban(index);
+        };
+
+        pilihan.appendChild(tombol);
+    });
+}
+
+function cekJawaban(pilihan) {
+    if (pilihan === soal[nomorSoal].benar) {
+        skor++;
+    }
+
+    nomorSoal++;
+    tampilkanSoal();
+}
+
+function selesai() {
+    document.getElementById("nomor").innerHTML =
+        "Kuis Selesai!";
+
+    document.getElementById("pertanyaan").innerHTML =
+        "Terima kasih sudah bermain.";
+
+    document.getElementById("pilihan").innerHTML = "";
+
+    document.getElementById("hasil").innerHTML =
+        "Skor kamu: " + skor * 20 + " / 100";
+
+    document.getElementById("ulang").hidden = false;
+}
+
+</script>
+
+</body>
+</html>
